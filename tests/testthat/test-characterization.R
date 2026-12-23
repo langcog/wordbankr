@@ -128,6 +128,36 @@ test_that("fit_vocab_quantiles matches legacy output", {
                          "quantiles_danish_ws_sex")
 })
 
+test_that("fit_aoa and fit_vocab_quantiles emit no tidyselect deprecations", {
+  old <- options(lifecycle_verbosity = "warning")
+  on.exit(options(old), add = TRUE)
+
+  collect_warnings <- function(expr) {
+    warnings <- character()
+    withCallingHandlers(
+      expr,
+      warning = function(w) {
+        warnings <<- c(warnings, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }
+    )
+    warnings
+  }
+
+  instr <- load_fixture("aoa_input")
+  aoa_warnings <- collect_warnings(
+    fit_aoa(instr, measure = "understands", method = "empirical")
+  )
+  expect_length(aoa_warnings, 0)
+
+  admins <- load_fixture("admins_danish_ws_demo")
+  q_warnings <- collect_warnings({
+    fit_vocab_quantiles(admins, production)
+    fit_vocab_quantiles(admins, production, quantiles = "median")
+  })
+  expect_false(any(grepl("tidyselect|dplyr|tidyr", q_warnings)))
+})
+
 test_that("get_aoa returns cached estimates", {
   skip_if_no_redivis()
   skip_if(is.null(wb_try(wb_dataset(TEST_VERSION)$table("aoa")$get())),
