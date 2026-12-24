@@ -91,7 +91,7 @@ fit_vocab_quantiles <- function(vocab_data, measure, group,
       dplyr::as_tibble() %>%
       dplyr::mutate(age = ages$age) %>%
       tidyr::pivot_longer(-"age", names_to = "quantile",
-                          values_to = "predicted")
+                          values_to = "predicted", cols_vary = "slowest")
   }
 
   vocab_fits <- vocab_models %>%

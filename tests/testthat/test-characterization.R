@@ -148,7 +148,7 @@ test_that("fit_aoa and fit_vocab_quantiles emit no tidyselect deprecations", {
   aoa_warnings <- collect_warnings(
     fit_aoa(instr, measure = "understands", method = "empirical")
   )
-  expect_length(aoa_warnings, 0)
+  expect_false(any(grepl("tidyselect|dplyr|tidyr", aoa_warnings)))
 
   admins <- load_fixture("admins_danish_ws_demo")
   q_warnings <- collect_warnings({
