@@ -52,8 +52,8 @@ fit_aoa <- function(instrument_data, measure = "produces", method = "glm",
     #     (.data$value == "understands" | .data$value == "produces")
     # ) %>%
     dplyr::select(-"value") %>%
-    tidyr::gather("measure_name", "value",
-                  .data$produces, .data$understands) %>%
+    tidyr::pivot_longer(c("produces", "understands"),
+                        names_to = "measure_name", values_to = "value") %>%
     dplyr::filter(.data$measure_name == measure) %>%
     dplyr::group_by(.data$age, .data$num_item_id) %>%
     dplyr::summarise(num_true = sum(.data$value),
@@ -102,7 +102,7 @@ fit_aoa <- function(instrument_data, measure = "produces", method = "glm",
     purrr::keep(~.x %in% colnames(instrument_data))
 
   item_data <- instrument_data %>%
-    dplyr::select(!!!item_cols) %>%
+    dplyr::select(dplyr::all_of(item_cols)) %>%
     dplyr::distinct()
 
   instrument_aoa %>%
