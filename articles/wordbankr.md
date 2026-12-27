@@ -35,7 +35,7 @@ language and/or form or for all instruments.
 get_administration_data(language = "English (American)", form = "WS")
 ```
 
-    ## # A tibble: 10,173 × 13
+    ## # A tibble: 10,138 × 13
     ##    data_id date_of_test   age comprehension production is_norming dataset_name
     ##      <int> <date>       <int>         <int>      <int> <lgl>      <chr>       
     ##  1  396657 2010-08-19      16            NA         87 FALSE      Smith       
@@ -48,7 +48,7 @@ get_administration_data(language = "English (American)", form = "WS")
     ##  8  509046 2012-10-29      16            NA         69 FALSE      Smith       
     ##  9  509062 2011-05-21      16            NA          7 FALSE      Smith       
     ## 10  509110 2012-08-03      16            NA         13 FALSE      Smith       
-    ## # ℹ 10,163 more rows
+    ## # ℹ 10,128 more rows
     ## # ℹ 6 more variables: dataset_origin_name <chr>, language <chr>, form <chr>,
     ## #   form_type <chr>, child_id <int>, dataset_version <chr>
 
@@ -57,7 +57,7 @@ get_administration_data(language = "English (American)", form = "WS")
 get_administration_data()
 ```
 
-    ## # A tibble: 116,864 × 13
+    ## # A tibble: 116,828 × 13
     ##    data_id date_of_test   age comprehension production is_norming dataset_name
     ##      <int> <date>       <int>         <int>      <int> <lgl>      <chr>       
     ##  1  351367 NA              12            77         77 FALSE      Li          
@@ -70,7 +70,7 @@ get_administration_data()
     ##  8  462240 NA               7            81          0 FALSE      Caselli     
     ##  9  462150 NA               7            50          0 FALSE      Caselli     
     ## 10  462156 NA               7            23          0 FALSE      Caselli     
-    ## # ℹ 116,854 more rows
+    ## # ℹ 116,818 more rows
     ## # ℹ 6 more variables: dataset_origin_name <chr>, language <chr>, form <chr>,
     ## #   form_type <chr>, child_id <int>, dataset_version <chr>
 
@@ -108,7 +108,7 @@ get_item_data(language = "Italian", form = "WG")
 get_item_data()
 ```
 
-    ## # A tibble: 56,893 × 12
+    ## # A tibble: 57,011 × 12
     ##    item_id language           form  form_type item_kind category item_definition
     ##    <chr>   <chr>              <chr> <chr>     <chr>     <chr>    <chr>          
     ##  1 item_1  British Sign Lang… WG    WG        phrases   NA       be careful     
@@ -121,7 +121,7 @@ get_item_data()
     ##  8 item_8  British Sign Lang… WG    WG        phrases   NA       get up         
     ##  9 item_9  British Sign Lang… WG    WG        phrases   NA       give me hug    
     ## 10 item_10 British Sign Lang… WG    WG        phrases   NA       give me kiss   
-    ## # ℹ 56,883 more rows
+    ## # ℹ 57,001 more rows
     ## # ℹ 5 more variables: english_gloss <chr>, uni_lemma <chr>,
     ## #   lexical_category <chr>, complexity_category <chr>, dataset_version <chr>
 
@@ -144,20 +144,20 @@ get_instrument_data(
 )
 ```
 
-    ## # A tibble: 21,204 × 6
-    ##    data_id item_id value    produces understands dataset_version
-    ##      <dbl> <chr>   <chr>    <lgl>    <lgl>       <chr>          
-    ##  1  396657 item_26 produces TRUE     NA          v3.3           
-    ##  2  396657 item_46 NA       FALSE    NA          v3.3           
-    ##  3  397491 item_26 produces TRUE     NA          v3.3           
-    ##  4  397491 item_46 produces TRUE     NA          v3.3           
-    ##  5  431926 item_26 produces TRUE     NA          v3.3           
-    ##  6  431926 item_46 produces TRUE     NA          v3.3           
-    ##  7  431927 item_26 produces TRUE     NA          v3.3           
-    ##  8  431927 item_46 produces TRUE     NA          v3.3           
-    ##  9  431928 item_26 produces TRUE     NA          v3.3           
-    ## 10  431928 item_46 produces TRUE     NA          v3.3           
-    ## # ℹ 21,194 more rows
+    ## # A tibble: 21,134 × 6
+    ##    data_id item_id value      produces understands dataset_version
+    ##      <dbl> <chr>   <chr>      <lgl>    <lgl>       <chr>          
+    ##  1  396657 item_26 "produces" TRUE     NA          v3_5           
+    ##  2  396657 item_46 ""         FALSE    NA          v3_5           
+    ##  3  397491 item_26 "produces" TRUE     NA          v3_5           
+    ##  4  397491 item_46 "produces" TRUE     NA          v3_5           
+    ##  5  431926 item_26 "produces" TRUE     NA          v3_5           
+    ##  6  431926 item_46 "produces" TRUE     NA          v3_5           
+    ##  7  431927 item_26 "produces" TRUE     NA          v3_5           
+    ##  8  431927 item_46 "produces" TRUE     NA          v3_5           
+    ##  9  431928 item_26 "produces" TRUE     NA          v3_5           
+    ## 10  431928 item_46 "produces" TRUE     NA          v3_5           
+    ## # ℹ 21,124 more rows
 
 By default `get_instrument_table()` returns a data frame with columns of
 the administration’s `data_id`, the item’s `num_item_id` (numerical
@@ -232,7 +232,7 @@ function gives information on all the CDI instruments in Wordbank.
 get_instruments()
 ```
 
-    ## # A tibble: 108 × 9
+    ## # A tibble: 109 × 9
     ##    instrument_id language            form  form_type age_min age_max has_grammar
     ##            <int> <chr>               <chr> <chr>       <int>   <int> <lgl>      
     ##  1             1 British Sign Langu… WG    WG              8      36 TRUE       
@@ -245,7 +245,7 @@ get_instruments()
     ##  8             8 English (American)  WS    WS             16      36 TRUE       
     ##  9             9 French (Quebecois)  WG    WG              8      16 TRUE       
     ## 10            10 French (Quebecois)  WS    WS             16      30 TRUE       
-    ## # ℹ 98 more rows
+    ## # ℹ 99 more rows
     ## # ℹ 2 more variables: unilemma_coverage <dbl>, dataset_version <chr>
 
 ### Datasets
@@ -327,7 +327,7 @@ if (!is.null(animal_data)) {
     ##  2    23 item_14 word      animal          animals  nouns            animal   
     ##  3    24 item_15 word      ant             animals  nouns            ant      
     ##  4    17 item_16 word      bear            animals  nouns            bear     
-    ##  5    19 item_17 word      bee             animals  nouns            bee      
+    ##  5    20 item_17 word      bee             animals  nouns            bee      
     ##  6    NA item_18 word      bird            animals  nouns            bird     
     ##  7    21 item_19 word      bug             animals  nouns            bug      
     ##  8    19 item_20 word      bunny           animals  nouns            bunny    
@@ -352,16 +352,16 @@ get_crossling_items()
     ## # A tibble: 2,161 × 2
     ##    uni_lemma dataset_version
     ##    <chr>     <chr>          
-    ##  1 #N/A      v3.3           
-    ##  2 0         v3.3           
-    ##  3 1PL       v3.3           
-    ##  4 1PL.POSS  v3.3           
-    ##  5 1PL.REFL  v3.3           
-    ##  6 1SG       v3.3           
-    ##  7 1SG.POSS  v3.3           
-    ##  8 1SG.REFL  v3.3           
-    ##  9 2PL       v3.3           
-    ## 10 2PL.POSS  v3.3           
+    ##  1 #N/A      v3_5           
+    ##  2 0         v3_5           
+    ##  3 1PL       v3_5           
+    ##  4 1PL.POSS  v3_5           
+    ##  5 1PL.REFL  v3_5           
+    ##  6 1SG       v3_5           
+    ##  7 1SG.POSS  v3_5           
+    ##  8 1SG.REFL  v3_5           
+    ##  9 2PL       v3_5           
+    ## 10 2PL.POSS  v3_5           
     ## # ℹ 2,151 more rows
 
 The function

@@ -2,6 +2,8 @@
 
 ## wordbankr 2.0.0
 
+CRAN release: 2026-10-10
+
 - In a non-interactive session with no Redivis credentials (no
   `REDIVIS_API_TOKEN`, no cached sign-in), data functions now return
   `NULL` with a message immediately instead of waiting for a browser

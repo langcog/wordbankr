@@ -34,5 +34,6 @@ A data frame with one row per unique item definition: `language`,
 ``` r
 # \donttest{
 danish_embeddings <- get_embeddings(language = "Danish")
+#> Warning: `format = "feather"` is deprecated; use `format = "ipc"` instead.
 # }
 ```
